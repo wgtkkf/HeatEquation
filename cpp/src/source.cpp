@@ -33,13 +33,13 @@ int main(){
     const std::filesystem::path output_dir = root_dir / "results";    
     
     //
-    Timer timer("LoadedTimer instance"); /* instance of a class */
-    ParameterInput param("Parameter instance");         /* instance of a class */
-    MeshInput mesh("Mesh instance");                    /* instance of a class */
-    BoundaryInput bc("Boundary Condition instance");    /* instance of a class */
-    ElementInput elem("Element instance");              /* instance of a class */
+    Timer timer("LoadedTimer instance");                     /* instance of a class */
+    ParameterInput param("Parameter instance");              /* instance of a class */
+    MeshInput mesh("Mesh instance");                         /* instance of a class */
+    BoundaryInput bc("Boundary Condition instance");         /* instance of a class */
+    ElementInput elem("Element instance");                   /* instance of a class */
     OutputResult out("Output instance", output_dir, "step"); /* instance of a class */
-    Solver solver("Solver instance"); /* instance of a class */
+    Solver solver("Solver instance");                        /* instance of a class */
 
     // configurationT, display functions
     timer.configurationTimer();
