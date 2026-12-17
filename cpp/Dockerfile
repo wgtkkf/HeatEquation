@@ -13,8 +13,9 @@ WORKDIR /app
 # Copy all from local to the working directory
 COPY . /app
 
-# Run CMake build in a docker container
-RUN mkdir build && cd build && cmake .. && make
+# Configure and build C++ project inside /app/cpp/build
+RUN cmake -S cpp -B cpp/build && cmake --build cpp/build
 
-# Execute executable, which is defined in the cmake file
+# Run from /app/cpp so ../inputs resolves to /app/inputs
+WORKDIR /app/cpp
 CMD ["./build/bmt"]

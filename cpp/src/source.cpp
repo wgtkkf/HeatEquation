@@ -28,10 +28,12 @@
 #include <iostream> /* for std cout*/
 
 int main(){    
-    const std::filesystem::path output_dir = std::filesystem::path(PROJECT_ROOT_DIR) / "results";
+    const std::filesystem::path root_dir{PROJECT_ROOT_DIR};
+    const std::filesystem::path input_dir  = root_dir / "inputs";
+    const std::filesystem::path output_dir = root_dir / "results";    
     
     //
-    Timer timer("Timer instance"); /* instance of a class */
+    Timer timer("LoadedTimer instance"); /* instance of a class */
     ParameterInput param("Parameter instance");         /* instance of a class */
     MeshInput mesh("Mesh instance");                    /* instance of a class */
     BoundaryInput bc("Boundary Condition instance");    /* instance of a class */
@@ -48,18 +50,18 @@ int main(){
     out.displayOutput();
     solver.displaySolver();        
 
-    // read parameters
-    param.readParameters("../inputs/parameters.txt"); 
+    // read parameters    
+    param.readParameters((input_dir / "parameters.txt").string()); 
     
     // mesh
-    mesh.readMeshParameters("../inputs/rectangle1.msh"); 
-    mesh.readMeshCoordinates("../inputs/rectangle2.msh");     
-    mesh.readMeshNodes("../inputs/rectangle3.msh");
+    mesh.readMeshParameters((input_dir / "rectangle1.msh").string()); 
+    mesh.readMeshCoordinates((input_dir / "rectangle2.msh").string());     
+    mesh.readMeshNodes((input_dir / "rectangle3.msh").string());
     
     // bc
-    bc.read_NBC_Numbers("../inputs/rectangle-num.bc");
-    bc.readFixedTemperature("../inputs/rectangle-t.bc");
-    bc.readNBC("../inputs/rectangle-n.bc"); // memo - line 220 to 245 were skipped. You can update them when applying for natural BC.
+    bc.read_NBC_Numbers((input_dir / "rectangle-num.bc").string());
+    bc.readFixedTemperature((input_dir / "rectangle-t.bc").string());
+    bc.readNBC((input_dir / "rectangle-n.bc").string()); // memo - line 220 to 245 were skipped. You can update them when applying for natural BC.
 
     // display thermal properties
     std::cout << std::format("--- Loaded Thermal Properties ---\n");
