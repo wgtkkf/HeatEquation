@@ -393,7 +393,7 @@ int main(void)
         for(i=1;i<=np;i++)
         {
             t0[i] = t1[i];
-        }        
+        }     
         
         if(time<tmax)
 		{            			

@@ -26,6 +26,7 @@ endif()
 # 1. Bundle all core logic into a static library called 'FEMCore'
 add_library(FEMCore STATIC
     src/Parameter.cpp
+    src/Timer.cpp
     src/Mesh.cpp
     src/Boundary.cpp
     src/Element.cpp

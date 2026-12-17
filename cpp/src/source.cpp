@@ -15,6 +15,7 @@
 /* Updated: November 26, 2026                                               */
 /* ************************************************************************ */
 /* For functions */
+#include "../include/Timer.hpp"
 #include "../include/Parameter.hpp"
 #include "../include/Mesh.hpp"
 #include "../include/Boundary.hpp"
@@ -30,6 +31,7 @@ int main(){
     const std::filesystem::path output_dir = std::filesystem::path(PROJECT_ROOT_DIR) / "results";
     
     //
+    Timer timer("Timer instance"); /* instance of a class */
     ParameterInput param("Parameter instance");         /* instance of a class */
     MeshInput mesh("Mesh instance");                    /* instance of a class */
     BoundaryInput bc("Boundary Condition instance");    /* instance of a class */
@@ -37,7 +39,8 @@ int main(){
     OutputResult out("Output instance", output_dir, "step"); /* instance of a class */
     Solver solver("Solver instance"); /* instance of a class */
 
-    // display functions
+    // configurationT, display functions
+    timer.configurationTimer();
     param.displayParameters();
     mesh.displayParameters();
     bc.display_NBC_Numbers();
@@ -93,13 +96,17 @@ int main(){
     constexpr int max_steps{10};
     constexpr int output_interval{1};    
 
-    // Remaining: 346-396
-    for (int step = 1; step <= max_steps; ++step) {
-        solver.advanceStep(mesh);
-        if (step % output_interval == 0) {
-        out.writeVtk(step, mesh, solver.getTemperature());
+    // Remaining: 346-396, time loop routine
+    const double elapsed_time = timer.timeCount([&](){
+        for (int step = 1; step <= max_steps; ++step) {
+            solver.advanceStep(mesh);
+            if (step % output_interval == 0) {
+                out.writeVtk(step, mesh, solver.getTemperature());
+            }
         }
-    }    
+    });    
     
+    timer.timeDisplay(elapsed_time);
+
     return 0;
 }
